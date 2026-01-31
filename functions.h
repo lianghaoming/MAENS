@@ -198,6 +198,9 @@ void path_scanning(individual *ps_indi, const task *inst_tasks, int *serve_mark)
 
 void rand_scanning(individual *rs_indi, const task *inst_tasks, int *serve_mark);
 
+/* flexible job shop solver */
+void solve_fjsp(FILE *fp, const char *output_file);
+
 /* search operators */
 
 typedef struct move

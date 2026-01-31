@@ -10,6 +10,16 @@ The source codes include the following files:
 
 The input instance should be put in the folder "`instance/`", in which there is already an example input file "`example.dat`" along with a file "`Translation file.doc`", giving the translation from Portuguese in the file to English. Any input file should be generated in the same form as in the file "`example.dat`".
 
+This repository now also accepts Flexible Job Shop (FJSP) MK instances. If the first token of the input file is numeric, the program treats it as an MK-style FJSP instance with the format:
+
+```
+<jobs> <machines>
+<op_num> <options> <machine> <time> ... (repeated for each operation in the job)
+... (repeated for each job)
+```
+
+The solver outputs a greedy schedule (minimum processing time per operation) and the makespan to `output.dat`.
+
 The execution file "`a.exe`" was compiled by gcc v3.2.3 given the input of "example.dat", and the outputs are printed in the output file "`output.dat`".
 
 ### Publication
@@ -31,4 +41,3 @@ Ke Tang, Yi Mei, and Xin Yao. Memetic algorithm with extended neighborhood searc
   doi = {10.1109/TEVC.2009.2023449}
 }
 ```
-

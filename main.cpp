@@ -3,6 +3,7 @@
 #include <string.h>
 #include <math.h>
 #include <time.h>
+#include <ctype.h>
 #include "functions.h"
 
 int vertex_num;
@@ -45,6 +46,39 @@ int main(void)
 	nonreq_arc_num = 0;
 
 	fp = fopen(input_file, "r");
+	if (fp == NULL)
+	{
+		printf("Failed to open input file: %s\n", input_file);
+		return 1;
+	}
+
+	if (fscanf(fp, "%49s", dummy_string) != 1)
+	{
+		printf("Input file is empty: %s\n", input_file);
+		fclose(fp);
+		return 1;
+	}
+
+	int is_numeric = 1;
+	for (int i = 0; dummy_string[i] != '\0'; i++)
+	{
+		if (!isdigit((unsigned char)dummy_string[i]))
+		{
+			is_numeric = 0;
+			break;
+		}
+	}
+
+	rewind(fp);
+
+	char output_file[100] = "output.dat"; // the name of the output file can be set here
+
+	if (is_numeric)
+	{
+		solve_fjsp(fp, output_file);
+		fclose(fp);
+		return 0;
+	}
 
 	while (1)
 	{
@@ -167,10 +201,6 @@ int main(void)
 	}
 
 	mod_dijkstra();
-
-	/* get output_file */
-
-	char output_file[100] = "output.dat"; // the name of the output file can be set here
 
 	/* random seed */
 
